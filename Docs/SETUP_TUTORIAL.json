@@ -1,0 +1,212 @@
+{
+  "tutorial": {
+    "titolo": "Guida Setup Completa - Applicativo Lovable React + Vite + TanStack",
+    "data_creazione": "2026-05-12",
+    "versione": "1.0",
+    "stato_finale": "✅ FUNZIONANTE",
+    
+    "sommario_esecutivo": {
+      "problema": "L'applicativo Lovable non partiva a causa di incompatibilità di versione Node.js",
+      "soluzione": "Aggiornare Node.js da v20.14.0 a v22.22.2 e reinstallare le dipendenze",
+      "tempo_totale": "~5 minuti dopo l'aggiornamento di Node.js",
+      "risultato": "App funzionante su http://localhost:8080/"
+    },
+
+    "step_1": {
+      "numero": 1,
+      "titolo": "Identificare il Problema",
+      "descrizione": "Il primo errore riporta che Node.js è troppo vecchio",
+      "comando_per_verificare": "node --version",
+      "output_iniziale": "v20.14.0",
+      "output_atteso": "v22.0.0 o superiore",
+      "perche": "Molte dipendenze moderne (wrangler, vite, @tanstack/react-start) richiedono Node.js >= 22.0.0"
+    },
+
+    "step_2": {
+      "numero": 2,
+      "titolo": "Verificare NVM (Node Version Manager)",
+      "descrizione": "Controllare quale versione di Node è installata e disponibile",
+      "comando": "nvm list",
+      "output_esempio": "* 20.14.0 (Currently using 64-bit executable)",
+      "spiegazione": "NVM è un tool per gestire più versioni di Node.js. Se hai NVM usalo, altrimenti installa Node.js manualmente",
+      "importante": "Se NON hai NVM, scarica da https://nodejs.org/ la versione 22 LTS e installa direttamente"
+    },
+
+    "step_3": {
+      "numero": 3,
+      "titolo": "Installare Node.js 22 con NVM",
+      "descrizione": "Installare una versione più recente di Node.js",
+      "comando": "nvm install 22",
+      "output_atteso": [
+        "Downloading node.js version 22.22.2 (64-bit)...",
+        "Extracting node and npm...",
+        "Complete",
+        "Installation complete."
+      ],
+      "tempo": "~2-3 minuti",
+      "nota": "NVM scarica e installa automaticamente la versione 22 LTS più recente"
+    },
+
+    "step_4": {
+      "numero": 4,
+      "titolo": "Attivare la Nuova Versione di Node",
+      "descrizione": "Cambiare la versione attiva di Node.js",
+      "comando": "nvm use 22.22.2",
+      "output_atteso": "Now using node v22.22.2 (64-bit)",
+      "importante": "Dopo questo comando apri un NUOVO terminale per applicare i cambiamenti",
+      "alternativa": "Se non usi NVM, hai già Node 22 installato dopo il download da nodejs.org"
+    },
+
+    "step_5": {
+      "numero": 5,
+      "titolo": "Riavviare il Terminale",
+      "descrizione": "Chiudi il terminale corrente e apriin uno nuovo per assicurarti che la nuova versione di Node sia attiva",
+      "azione": "Chiudi il terminale attuale e apri PowerShell/CMD di nuovo",
+      "comando_verifica": "node --version",
+      "output_atteso": "v22.22.2",
+      "perche": "Quando cambi versione con NVM è necessario riavviare per far caricare le variabili d'ambiente corrette"
+    },
+
+    "step_6": {
+      "numero": 6,
+      "titolo": "Pulire le Dipendenze Vecchie",
+      "descrizione": "Rimuovere node_modules e package-lock.json corrotti",
+      "comandi": [
+        "cd c:\\Users\\Rockroky\\Desktop\\Diego",
+        "Remove-Item node_modules -Recurse -Force",
+        "Remove-Item package-lock.json -Force"
+      ],
+      "alternativa_bash": [
+        "rm -rf node_modules",
+        "rm package-lock.json"
+      ],
+      "perche": "npm poteva avere cache corrotta, una reinstallazione pulita risolve i problemi di versione"
+    },
+
+    "step_7": {
+      "numero": 7,
+      "titolo": "Installare le Dipendenze",
+      "descrizione": "Scaricare e installare tutti i package npm richiesti",
+      "comando": "npm install",
+      "output_atteso": [
+        "added 514 packages",
+        "audited 514 packages",
+        "found 0 vulnerabilities"
+      ],
+      "tempo": "~30-60 secondi",
+      "note": [
+        "Potrai vedere dei warning come 'whatwg-encoding@3.1.1' - sono normali e non bloccano nulla",
+        "Il processo scarica ~500+ package e dipendenze"
+      ]
+    },
+
+    "step_8": {
+      "numero": 8,
+      "titolo": "Avviare l'Applicazione",
+      "descrizione": "Lanciare il dev server con Vite",
+      "comando": "npm run dev",
+      "output_atteso": [
+        "VITE v7.3.3  ready in 18335 ms",
+        "➜  Local:   http://localhost:8080/",
+        "➜  Network: http://192.168.1.151:8080/",
+        "➜  press h + enter to show help"
+      ],
+      "tempo": "~15-20 secondi",
+      "prossimo_passo": "Apri il browser e vai su http://localhost:8080/"
+    },
+
+    "errori_comuni_e_soluzioni": {
+      "errore_1": {
+        "messaggio": "node: The specified version was not found",
+        "causa": "La versione di Node non è installata",
+        "soluzione": "Usa 'nvm list' per vedere le versioni disponibili e installane una con 'nvm install <versione>'"
+      },
+      "errore_2": {
+        "messaggio": "npm error Invalid Version:",
+        "causa": "npm è corrotto e node_modules ha file malformati",
+        "soluzione": "Esegui 'npm cache clean --force' e rimuovi node_modules, poi npm install di nuovo"
+      },
+      "errore_3": {
+        "messaggio": "error wrangler@4.90.1: The engine 'node' is incompatible",
+        "causa": "Node.js è troppo vecchio per le dipendenze",
+        "soluzione": "Aggiorna Node.js a v22+ come descritto negli step sopra"
+      },
+      "errore_4": {
+        "messaggio": "VITE not ready / connection refused",
+        "causa": "Vite non è stato avviato correttamente",
+        "soluzione": "Controlla che 'npm run dev' sia in esecuzione e non abbandato con errori"
+      }
+    },
+
+    "comandi_utili": {
+      "verificare_versioni": "node --version && npm --version",
+      "vedere_versioni_nvm": "nvm list",
+      "installare_versione_node": "nvm install 22",
+      "switchare_versione": "nvm use 22.22.2",
+      "reinstallare_dipendenze": "npm install",
+      "avviare_dev": "npm run dev",
+      "buildare_prod": "npm run build",
+      "format_codice": "npm run format",
+      "linting": "npm run lint"
+    },
+
+    "dettagli_progetto": {
+      "nome": "tanstack_start_ts",
+      "tipo": "React App",
+      "framework_build": "Vite",
+      "linguaggio": "TypeScript",
+      "ui_library": "shadcn/ui (Radix UI + Tailwind)",
+      "router": "TanStack Router",
+      "state_management": "React Query (TanStack Query)",
+      "styling": "Tailwind CSS",
+      "form_validation": "React Hook Form + Zod",
+      "web_framework": "TanStack Start",
+      "backend_optional": "Cloudflare Workers (tramite wrangler)",
+      "port_default": 8080
+    },
+
+    "struttura_file_importante": {
+      "package.json": "Definisce script npm e dipendenze",
+      "tsconfig.json": "Configurazione TypeScript",
+      "vite.config.ts": "Configurazione Vite build tool",
+      "tailwind.config.js": "Configurazione Tailwind CSS",
+      "eslint.config.js": "Regole ESLint per il codice",
+      ".npmrc": "Configurazione npm (registry, etc)"
+    },
+
+    "ambiente_finale": {
+      "node_version": "v22.22.2",
+      "npm_version": "~10.9.0+",
+      "nvm_version": "Ultima (se presente)",
+      "os": "Windows 10/11",
+      "terminal": "PowerShell 5.1+",
+      "porta": 8080,
+      "url_locale": "http://localhost:8080/"
+    },
+
+    "checklist_finale": {
+      "✅_node_aggiornato": "Node.js v22+",
+      "✅_npm_installato": "npm install completato",
+      "✅_dev_server_online": "npm run dev in esecuzione",
+      "✅_browser_accessibile": "http://localhost:8080/ raggiungibile",
+      "✅_no_errori_console": "Nessun errore nella console del browser",
+      "✅_hot_reload_funziona": "Modifiche ai file si riflettono live"
+    },
+
+    "tips_bonus": {
+      "tip_1": "Se vuoi usare sempre Node 22, aggiungi 'nvm use 22.22.2' al tuo file di startup PowerShell",
+      "tip_2": "Per ricevere aggiornamenti, aggiungi il tuo .npmrc a 'npm cache clean --force' periodicamente",
+      "tip_3": "Usa 'npm run format' prima di committare il codice per mantenerlo consistente",
+      "tip_4": "Se aggiungi nuove dipendenze, fai sempre 'npm install' senza flag per aggiornare package-lock.json",
+      "tip_5": "Controlla 'npm run lint' periodicamente per evitare problemi di stile e logica"
+    },
+
+    "comando_finale_riassunto": {
+      "passo_1": "nvm install 22",
+      "passo_2": "nvm use 22.22.2",
+      "passo_3": "npm install",
+      "passo_4": "npm run dev",
+      "risultato": "✅ App pronta su http://localhost:8080/"
+    }
+  }
+}
